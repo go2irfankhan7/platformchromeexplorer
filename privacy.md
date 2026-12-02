@@ -78,13 +78,24 @@ recognises the request as yours. None carries any other identifying information.
 | Open the panel | `GET /api/user-management/v1/user/info` | Nothing | Your first and last name, username, email address, time zone |
 | Open the panel or console | `GET /api/user-management/v1/organization/info` | Nothing | Your organisation's name, identifier, time zone |
 | Query users, roles, or permissions | `GET /api/user-management/v1/...` | Any filter and sort you specified | The matching records |
-| Inspect a single record | `GET` for that record's id | The record id | That record's fields |
-| Edit a field in the inspector | `PUT` for that record | The field name and the new value you typed | The platform's success or error response |
-| Import pasted rows | `POST` for the chosen object | The rows you pasted | The platform's success or error response |
+| Inspect a single record | `GET /api/data/v1/objects/{Object}/{id}` | The record id | That record's fields |
+| Edit a field in the inspector | `PUT /api/data/v1/objects/{Object}/{id}` | The field name and the new value you typed | The platform's success or error response |
+| Import pasted rows | `POST`, `PUT`, or `DELETE` to `/api/data/v1/objects/{Object}/bulk` | The rows you pasted, in batches of 100 | The platform's success or error response per row |
 
 That is the complete list. The extension has no other network behaviour: no
 background polling, no requests when you are not using it, and no request that
 is not a direct result of something you clicked.
+
+### The extension can change and delete your data
+
+Most of what the extension does is read-only, but two features write to the
+platform: editing a field in the record inspector, and the import tool, which
+can **create, update, or delete** records in bulk depending on which action you
+choose. These requests are made with your own credentials, so the platform
+applies exactly the permissions your account already has — the extension cannot
+reach data or perform actions you could not perform yourself through the Conga
+web application. It only ever writes in response to you choosing an action and
+confirming it; it never modifies anything on its own.
 
 **What never leaves your device:** your query history and saved queries, your
 acceptance of the terms, and anything you copy to your clipboard.
